@@ -34,19 +34,35 @@ is easy, what is hard, and where the real risk is.
 | Path | What it is | Source |
 |------|------------|--------|
 | `opentonal/` | **Our control layer**: safety presets, resistance-profile builders, and a hardware-free simulator, built on swolectl | This project |
-| `vendor/swolectl/` | Vendored community library that drives the motor-controller board directly over USB (AGPL-3.0) | github.com/d4l3k/swolectl |
+| `vendor/swolectl/` | Vendored community library that drives the motor-controller board directly over USB (AGPL-3.0) | [d4l3k/swolectl](https://github.com/d4l3k/swolectl) |
 | `patents/` | Tonal's full US patent portfolio (PDF + extracted text + manifest) | USPTO / Google Patents |
 | `docs/` | Our own write-ups: architecture, feasibility, patent map, device model | This project |
-| `tonal-freedom/` | Jailbreak guide + boot-image patcher for the Tonal 1 | github.com/sedwardsnowden-hub/tonal-freedom |
-| `MagiskScripts/` | The original Magisk boot patcher the jailbreak is built on | github.com/voided404/MagiskScripts |
+| `tonal-freedom/` | Jailbreak guide + boot-image patcher for the Tonal 1 | [sedwardsnowden-hub/tonal-freedom](https://github.com/sedwardsnowden-hub/tonal-freedom) |
+| `MagiskScripts/` | The original Magisk boot patcher the jailbreak is built on | [voided404/MagiskScripts](https://github.com/voided404/MagiskScripts) |
 | `tools/` | `fetch_patents.py` — the resumable downloader that built `patents/` | This project |
-| `Magisk-v27.0.apk` | Magisk root manager, pinned version used by the patcher | github.com/topjohnwu/Magisk |
+| `Magisk-v27.0.apk` | Magisk root manager, pinned version used by the patcher | [topjohnwu/Magisk](https://github.com/topjohnwu/Magisk) |
 | `com.tonal.companion_*.apkm` | Tonal **phone** companion app bundle — Flutter; a cloud/BLE client, *not* where the motor protocol lives (see docs/ARCHITECTURE.md §3) | APKMirror |
 
 The `opentonal/` layer, the `patents/` corpus, the `docs/`, and the `tools/`
 downloader are the parts produced here. The jailbreak folders, `vendor/swolectl`,
 and the APK/APKM binaries are third-party material collected for reference — see
 each folder's own README and `docs/CREDITS.md` for attribution.
+
+### Upstream projects (these keep moving — check them for the latest)
+
+The third-party code here is a **point-in-time snapshot**. The live repos are
+actively maintained and will be ahead of what's vendored; go to the source for
+the newest protocol notes, fixes, and releases:
+
+- **swolectl** (direct-USB control; what OpenTonal builds on) — https://github.com/d4l3k/swolectl
+- **Tonal-Freedom-2** (the parallel Android-service control path) — https://github.com/SedwardSnowdenthe2nd/Tonal-Freedom-2
+- **tonal-freedom** (jailbreak guide + boot-image patcher) — https://github.com/sedwardsnowden-hub/tonal-freedom
+- **MagiskScripts** (boot patcher the jailbreak builds on) — https://github.com/voided404/MagiskScripts
+- **Magisk** (root manager) — https://github.com/topjohnwu/Magisk
+
+The exact vendored commit for swolectl is pinned in
+[`vendor/swolectl/UPSTREAM.txt`](vendor/swolectl/UPSTREAM.txt). Full attribution
+and licensing is in [`docs/CREDITS.md`](docs/CREDITS.md).
 
 ---
 
