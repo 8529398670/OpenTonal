@@ -1,0 +1,53 @@
+# Large binary blobs are kept on disk but out of git, to keep the repo lean and
+# diffable. Everything needed to regenerate or re-fetch them is tracked:
+#   - patent PDFs  -> patents/manifest.csv (URLs + SHA-256) + tools/fetch_patents.py
+#   - vendor APKs  -> see docs/CREDITS.md for sources
+# To archive the binaries in git too, delete the relevant lines below.
+
+# Patent source PDFs (reproducible via tools/fetch_patents.py from the manifest)
+patents/pdf/
+
+# Vendor / third-party Android binaries (not ours; see docs/CREDITS.md)
+*.apk
+*.apkm
+
+# OS / tooling cruft
+.DS_Store
+__pycache__/
+*.pyc
+*.pyo
+
+# Python venvs created by uv/pip in vendored or local projects
+.venv/
+vendor/**/.venv/
+
+# Test / lint / type-check caches (ours and the vendored projects')
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Python build artifacts (hatchling / pip)
+build/
+dist/
+*.egg-info/
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+
+# Secrets / local config (never belong in a public repo)
+.env
+.env.*
+*.pem
+*.key
+secrets.*
+*.secret
+credentials.json
+.claude/settings.local.json
+
+# Stray editable-build clone of the vendored lib (the real copy is vendor/swolectl/)
+/swolectl/

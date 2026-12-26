@@ -1,0 +1,22 @@
+[project]
+name = "opentonal"
+version = "0.0.1"
+description = "Safety-first control layer for the Tonal 1, built on swolectl (direct USB)."
+requires-python = ">=3.11"
+dependencies = ["swolectl"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.uv.sources]
+swolectl = { path = "vendor/swolectl", editable = true }
+
+[tool.hatch.build.targets.wheel]
+packages = ["opentonal"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
