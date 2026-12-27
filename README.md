@@ -82,6 +82,85 @@ from the vendored [`swolectl`](vendor/swolectl/README.md) and
 
 ---
 
+## What you can do: no membership, membership, or USB
+
+Three ways to run the machine:
+
+- **No membership:** Tonal's "Basic Lift" mode. New purchases require a 12-month
+  membership, so this is only available after cancelling or pausing once that ends.
+- **Membership:** $59.95/month plus tax (December 2026).
+- **USB:** a computer drives the motor controller directly through `swolectl` and
+  OpenTonal. No Tonal app, account, or cloud. **OpenTonal has only been run against
+  its simulator so far, not a real machine.**
+
+In the USB columns:
+
+- **Supported:** the command or reading is in `swolectl` today.
+- **To build:** possible with the data available, but not written yet.
+- **No:** not available over this connection.
+- **Unknown:** nobody has established whether it works.
+
+### Tonal 1
+
+| | No membership | Membership | USB |
+|---|---|---|---|
+| Set the weight and lift | Yes, up to 200 lb | Yes, up to 200 lb | Supported; OpenTonal caps at 100 lb per arm [a] |
+| Weight on/off | Smart Handles and Smart Bar buttons | Same | Supported from software; accessory buttons not supported |
+| Rep count | Yes | Yes | Supported |
+| Spotter | No | Yes | Supported |
+| Chains | No | Yes | Supported, adds 0–100% of base weight |
+| Eccentric | No | Yes | Supported, adds 0–60% of base weight |
+| Smart Flex | No | Yes | Supported, adds 0–60% of base weight |
+| Drop sets | No | Yes | Command supported; behavior during a full set not verified |
+| Your own resistance logic | No | No | To build |
+| Live force, cable position, and speed data | No | No | Supported, about 50 readings a second |
+| Workout history and progress | Old history only; nothing new is recorded | Yes, with Strength Score | To build |
+| Custom workouts | No | Yes | To build |
+| Weight suggestions | No | Yes | To build |
+| Classes, programs, and movement demos | No | Yes | No |
+| Form feedback (Smart View) | No | Yes, through a phone camera | No |
+| Aero workouts | No | No, Tonal 2 only | No |
+| Works without internet or a Tonal account | Account login needed; offline use not documented | No, needs Wi-Fi and an account | Yes |
+
+### Tonal 2
+
+| | No membership | Membership | USB |
+|---|---|---|---|
+| Set the weight and lift | Yes, up to 250 lb | Yes, up to 250 lb | Unknown |
+| Weight on/off | Smart Handles and Smart Bar buttons | Same | Unknown |
+| Rep count | Yes | Yes | Unknown |
+| Spotter | No | Yes | Unknown |
+| Chains | No | Yes | Unknown |
+| Eccentric | No | Yes | Unknown |
+| Smart Flex | No | Yes | Unknown |
+| Drop sets | No | Yes | Unknown |
+| Your own resistance logic | No | No | Unknown |
+| Live force, cable position, and speed data | No | No | Unknown |
+| Workout history and progress | Old history only; nothing new is recorded | Yes, with Strength Score | Unknown |
+| Custom workouts | No | Yes | Unknown |
+| Weight suggestions | No | Yes | Unknown |
+| Classes, programs, and movement demos | No | Yes | No |
+| Form feedback (Smart View) | No | Yes, built-in camera with coaching cues | Unknown |
+| Aero workouts | No | Yes | Unknown |
+| Works without internet or a Tonal account | Account login needed; offline use not documented | No, needs Wi-Fi and an account | Unknown |
+
+The Tonal 2 has a different motor controller, and we have found no published work
+showing USB control of it. Treat that column as a research question, not a feature list, and do not connect
+this software to one.
+
+[a] The base-weight command has only been verified on hardware from 5 to 20 lb, by
+`swolectl`'s author. OpenTonal's bench preset stops at 20 lb by default, light enough to
+escape one-handed. Any added chains, eccentric, or Smart Flex weight counts toward the cap.
+
+Sources: Tonal's pages on
+[Basic Lift](https://knowledge.tonal.com/kb/guide/en/basic-lift-your-experience-without-a-tonal-membership-2JUYS8Xaya/Steps/4189457),
+[life without a membership](https://knowledge.tonal.com/kb/guide/en/tonal-fitness-membership-your-key-to-an-enhanced-fitness-experience-RGVMrp51ZC/Steps/4073498),
+and [membership features](https://tonal.com/pages/membership), which do not separate the
+two models; the [`swolectl` protocol spec](vendor/swolectl/docs/protocol.md); and
+[`opentonal/`](opentonal/README.md).
+
+---
+
 ## What's in here
 
 | Path | What it is | Source |
