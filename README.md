@@ -29,6 +29,59 @@ is easy, what is hard, and where the real risk is.
 
 ---
 
+## Tonal 1 vs. Tonal 2
+
+**OpenTonal targets the Tonal 1 only.** Nothing here has been tested on a Tonal 2,
+which Tonal announced in January 2025. Specs below are the manufacturer's unless
+noted, as of December 2026.
+
+### What changed
+
+| | Tonal 1 | Tonal 2 |
+|---|---|---|
+| Max resistance | 200 lb (100 lb per arm) | 250 lb (125 lb per arm [2]) |
+| Motor controller | Board `501-0100_rev004` on the unit swolectl tested | "Next-generation motor control board" [1]; part number and protocol unknown here |
+| Android board | MediaTek SoC, Android 6 | Reported as a different chipset [4]; model and Android version unknown here |
+| Cables | Original | "75% stronger" [1] |
+| Weight feel | Up to 23% heavier than free weights [1] | True to free weights at 5–30 lb; still about 23% heavier from 31 lb up [1] |
+| Smart View (form feedback) | Through a phone camera only [3] | Built-in front camera, a phone, or both; coaching cues are Tonal 2 only [3] |
+| Aero workouts | Not available | Yes |
+| Audio | Original | Upgraded, with built-in EQ optimization [1] |
+| Wi-Fi | 802.11n, 1x1 | 802.11ac, 2x2 MIMO |
+| Bluetooth | 4.1 | 5.1 with aptX |
+
+### What stayed the same
+
+- Size: 50.9 in H × 21.5 in W × 5.5 in D, with a 24 in touchscreen
+- Chains, Spotter, and Smart Flex weight modes; Drop Sets are on both [1]
+- Wall, ceiling, floor-space, and power requirements
+- 2-year limited warranty, and a membership required for most features
+
+### What it means for this project
+
+| | Tonal 1 | Tonal 2 |
+|---|---|---|
+| Direct USB control (`swolectl`) | Works on board `501-0100_rev004`, firmware `5.2.18.0`; other revisions unverified | Unknown and unsupported |
+| Jailbreak (`tonal-freedom`) | Confirmed working by its author | Unknown, untested |
+| OpenTonal safety presets | Written for this machine | Do not apply |
+
+Do not connect this software to a Tonal 2. Its motor controller is different, so the
+protocol, limits, and safety behavior cannot be assumed to match, and it can pull
+harder than the ceilings here were designed around.
+
+Sources: unmarked specs are from Tonal's product pages for the
+[Tonal 1 (refurbished)](https://tonal.com/products/tonal-1-certified-refurbished) and
+[Tonal 2](https://tonal.com/products/tonal-2). Tonal 1 internals and compatibility are
+from the vendored [`swolectl`](vendor/swolectl/README.md) and
+[`tonal-freedom`](tonal-freedom/README.md) docs.
+
+- [1] [Tonal's Tonal 2 launch post](https://tonal.com/blog/experience-the-future-of-fitness-with-tonal-2) (marketing claims, not independently measured).
+- [2] [Trail & Kale review](https://trailandkale.com/tonal-2-home-gym-review/) (sponsored).
+- [3] [Tonal Smart View support article](https://knowledge.tonal.com/s/article/Tonal-Smart-View).
+- [4] [`tonal-freedom` compatibility table](tonal-freedom/README.md#compatibility).
+
+---
+
 ## What's in here
 
 | Path | What it is | Source |
